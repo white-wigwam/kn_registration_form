@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реєстраційна форма кваліфікаційної роботи</title>
+    <style>
+
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #cbd5e1;
+            --success: #16a34a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 760px;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-align: center;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: var(--muted);
+            text-align: center;
+            margin-bottom: 24px;
+            line-height: 1.4;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        .hint {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        input[type="text"], input[type="number"], input[type="date"], textarea, select {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background-color: #fff;
+            color: var(--text);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus, input[type="number"]:focus, input[type="date"]:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .row {
+            display: flex;
+            gap: 14px;
+        }
+
+        .row .form-group {
+            flex: 1;
+        }
+
+        .result-box {
+            margin-top: 24px;
+            padding: 16px;
+            background-color: #f1f5f9;
+            border-radius: 10px;
+            border: 1px dashed #94a3b8;
+        }
+
+        .result-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .result-display {
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.5;
+            color: #0f172a;
+            word-break: break-word;
+            background: #fff;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            min-height: 46px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .placeholder-text {
+            color: #94a3b8;
+            font-weight: 400;
+            font-size: 0.95rem;
+        }
+
+        .btn-copy {
+            width: 100%;
+            margin-top: 14px;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fff;
+            background-color: var(--primary);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-copy:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-copy:active {
+            transform: scale(0.99);
+        }
+
+        .btn-copy.copied {
+            background-color: var(--success);
+        }
+
+        .btn-copy:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        footer {
+            margin-top: 28px;
+            padding-top: 16px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        @media (max-width: 480px) {
+            .row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    
+        .result-display.mono { font-family: "Courier New", Courier, monospace; font-size: 1.1rem; font-weight: 700; word-break: break-all; }
+        textarea { font-family: inherit; resize: vertical; line-height: 1.4; }
+        input::placeholder, textarea::placeholder { color: #94a3b8; opacity: 1; }
+        input[readonly] { background: #f1f5f9; color: #475569; }
+        .section-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; margin: 26px 0 14px; padding-bottom: 6px; border-bottom: 1px solid #e2e8f0; }
+        .row3 { display: flex; gap: 14px; }
+        .row3 .form-group { flex: 1; min-width: 0; }
+        .row .form-group { min-width: 0; }
+        .hint-top { margin-top: -8px; margin-bottom: 8px; }
+        .check-row { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+        .check-row input { width: 18px; height: 18px; }
+        .check-row label { margin: 0; font-weight: 500; cursor: pointer; }
+        .hidden { display: none; }
+        .result-box + .result-box { margin-top: 16px; }
+        .btn-secondary { background-color: #fff; color: var(--primary); border: 1px solid var(--primary); }
+        .btn-secondary:hover { background-color: #eff6ff; }
+        .btn-secondary:disabled { background-color: #f1f5f9; color: #94a3b8; border-color: #cbd5e1; }
+        .status { font-size: 0.9rem; color: #b45309; margin-bottom: 4px; line-height: 1.4; }
+        .status.ok { color: var(--success); }
+        details { margin-top: 14px; font-size: 0.9rem; color: var(--muted); }
+        summary { cursor: pointer; font-weight: 600; }
+        pre { margin-top: 10px; padding: 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size: 0.85rem; color: var(--text); max-height: 320px; overflow: auto; }
+        @media (max-width: 560px) { .row3 { flex-direction: column; gap: 0; } }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Реєстраційна форма кваліфікаційної роботи</h1>
+    <p class="subtitle">Заповніть усі поля — внизу з'являться назва PDF-файлу, бібліографічний опис і готовий документ Word</p>
+
+    <!-- ===== АВТОР ===== -->
+    <div class="section-title">Автор</div>
+    <div class="row3">
+        <div class="form-group">
+            <label for="a1Last">Прізвище</label>
+            <input type="text" id="a1Last" placeholder="Наприклад: Сташук" autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label for="a1First">Ім'я</label>
+            <input type="text" id="a1First" placeholder="Наприклад: Іван" autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label for="a1Pat">По батькові</label>
+            <input type="text" id="a1Pat" placeholder="Наприклад: Іванович" autocomplete="off">
+        </div>
+    </div>
+    <div class="check-row">
+        <input type="checkbox" id="coauthor">
+        <label for="coauthor">Комплексна робота (виконують двоє студентів)</label>
+    </div>
+    <div id="author2" class="hidden">
+        <div class="row3">
+            <div class="form-group">
+                <label for="a2Last">Прізвище співавтора</label>
+                <input type="text" id="a2Last" placeholder="Наприклад: Петренко" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label for="a2First">Ім'я співавтора</label>
+                <input type="text" id="a2First" placeholder="Наприклад: Петро" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label for="a2Pat">По батькові співавтора</label>
+                <input type="text" id="a2Pat" placeholder="Наприклад: Петрович" autocomplete="off">
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== РОБОТА ===== -->
+    <div class="section-title">Робота</div>
+    <div class="form-group">
+        <label for="title">Назва</label>
+        <input type="text" id="title" placeholder="Назва українською, як на титульній сторінці" autocomplete="off">
+    </div>
+    <div class="form-group">
+        <label for="titleEn">Альтернативна назва</label>
+        <input type="text" id="titleEn" placeholder="Назва англійською, наприклад: Research of stochastic-periodic processes" autocomplete="off">
+    </div>
+    <div class="row">
+        <div class="form-group">
+            <label for="degree">Освітній ступінь</label>
+            <select id="degree">
+                <option value="magister">Магістр (magister)</option>
+                <option value="bachelor">Бакалавр (bachelor)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="specialty">Спеціальність</label>
+            <select id="specialty">
+                <option value="122 - комп’ютерні науки">122 - комп’ютерні науки</option>
+                <option value="124 - системний аналіз">124 - системний аналіз</option>
+                <option value="126 - інформаційні системи та технології">126 - інформаційні системи та технології</option>
+            </select>
+        </div>
+    </div>
+    <div class="row">
+        <div class="form-group">
+            <label for="pages">Кількість сторінок</label>
+            <input type="number" id="pages" min="1" step="1" placeholder="Наприклад: 94" autocomplete="off">
+            <div class="hint">Скільки сторінок у всій роботі</div>
+        </div>
+        <div class="form-group">
+            <label for="udk">УДК</label>
+            <input type="text" id="udk" placeholder="Наприклад: 004.04" autocomplete="off">
+        </div>
+    </div>
+
+    <!-- ===== КЕРІВНИК ТА РЕЦЕНЗЕНТ ===== -->
+    <div class="section-title">Науковий керівник і рецензент</div>
+    <div class="row3">
+        <div class="form-group">
+            <label for="sLast">Прізвище керівника</label>
+            <input type="text" id="sLast" placeholder="Наприклад: Антонов" autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label for="sFirst">Ім'я керівника</label>
+            <input type="text" id="sFirst" placeholder="Наприклад: Юрій" autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label for="sPat">По батькові керівника</label>
+            <input type="text" id="sPat" placeholder="Наприклад: Петрович" autocomplete="off">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="reviewer">Рецензент (особа дисертаційного комітету)</label>
+        <input type="text" id="reviewer" placeholder="Прізвище Ім'я По батькові, наприклад: Михалик Дмитро Михайлович" autocomplete="off">
+    </div>
+
+    <!-- ===== ДАТИ ===== -->
+    <div class="section-title">Дати</div>
+    <div class="row">
+        <div class="form-group">
+            <label for="defense">Дата захисту</label>
+            <input type="date" id="defense">
+        </div>
+        <div class="form-group">
+            <label for="submission">Дата подання матеріалу</label>
+            <input type="text" id="submission" readonly placeholder="Розрахується автоматично">
+            <div class="hint">Це 2 тижні до захисту, рахується автоматично</div>
+        </div>
+    </div>
+
+    <!-- ===== КЛЮЧОВІ СЛОВА ===== -->
+    <div class="section-title">Ключові слова</div>
+    <div class="row">
+        <div class="form-group">
+            <label for="kwUk">Українською</label>
+            <textarea id="kwUk" rows="6" placeholder="Кожне слово з нового рядка або через кому:&#10;вакцинація&#10;імунопрофілактика&#10;база даних"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="kwEn">Англійською</label>
+            <textarea id="kwEn" rows="6" placeholder="Кожне слово з нового рядка або через кому:&#10;vaccination&#10;immunoprophylaxis&#10;database"></textarea>
+        </div>
+    </div>
+    <div class="hint hint-top">Великі літери на початку слів виправляться автоматично (ключові слова пишуться з малої букви)</div>
+
+    <!-- ===== АНОТАЦІЇ ===== -->
+    <div class="section-title">Анотації</div>
+    <div class="form-group">
+        <label for="annUk">Анотація українською</label>
+        <textarea id="annUk" rows="7" placeholder="Скопіюйте текст анотації зі своєї роботи й вставте сюди. Кожен абзац — з нового рядка."></textarea>
+    </div>
+    <div class="form-group">
+        <label for="annEn">Анотація англійською</label>
+        <textarea id="annEn" rows="7" placeholder="Скопіюйте англомовну анотацію зі своєї роботи й вставте сюди. Кожен абзац — з нового рядка."></textarea>
+    </div>
+
+    <!-- ===== ЗМІСТ ТА ЛІТЕРАТУРА ===== -->
+    <div class="section-title">Зміст і список літератури</div>
+    <div class="form-group">
+        <label for="toc">Зміст</label>
+        <textarea id="toc" rows="9" placeholder="Скопіюйте зміст зі своєї роботи й вставте сюди (разом із номерами сторінок), наприклад:&#10;Вступ 8&#10;1 Теоретичні аспекти 10&#10;1.1 Сутність поняття 10"></textarea>
+        <div class="hint">Номери сторінок у кінці рядка автоматично стануть у документі справа з крапковим заповнювачем</div>
+    </div>
+    <div class="form-group">
+        <label for="refs">Список використаних джерел</label>
+        <textarea id="refs" rows="9" placeholder="Скопіюйте список літератури зі своєї роботи й вставте сюди, як є (можна з номерами 1., 2., 3.)."></textarea>
+        <div class="hint">Рядки одного джерела, розірвані при копіюванні з PDF, склеяться автоматично; нумерація в документі додасться сама</div>
+    </div>
+
+    <!-- ===== РЕЗУЛЬТАТ ===== -->
+    <div class="section-title">Результат</div>
+
+    <div class="result-box">
+        <div class="result-label">Назва PDF-файлу кваліфікаційної роботи:</div>
+        <div class="result-display mono" id="fileResult"></div>
+        <button type="button" class="btn-copy" id="copyFile" disabled><span>Скопіювати назву файлу</span></button>
+    </div>
+
+    <div class="result-box">
+        <div class="result-label">Бібліографічний опис:</div>
+        <div class="result-display" id="bibResult"></div>
+        <button type="button" class="btn-copy" id="copyBib" disabled><span>Скопіювати опис</span></button>
+    </div>
+
+    <div class="result-box">
+        <div class="result-label">Заповнений документ:</div>
+        <div class="status" id="docStatus"></div>
+        <button type="button" class="btn-copy" id="downloadDocx" disabled><span>Завантажити заповнений .docx</span></button>
+        <button type="button" class="btn-copy btn-secondary" id="copyAll" disabled><span>Скопіювати весь текст</span></button>
+        <details id="previewBox" class="hidden">
+            <summary>Переглянути текст перед копіюванням</summary>
+            <pre id="preview"></pre>
+        </details>
+    </div>
+
+    <footer>
+        Створено на кафедрі комп'ютерних наук
+    </footer>
+</div>
+
+<script>
+// ===== PURE =====
+const AFFILIATION = 'Тернопільський національний технічний університет імені ім. І. Пулюя';
+const UNIVERSITY = 'Тернопільський національний технічний університет імені Івана Пулюя';
+const PLACE = 'ТНТУ ім. І.Пулюя, ФІС, м. Тернопіль, Україна';
+const CITY = 'Тернопіль';
+const GENITIVE = { magister: 'магістра', bachelor: 'бакалавра' };
+
+/* ---------- Транслітерація (Постанова КМУ № 55 від 27.01.2010) ---------- */
+const FIRST_POS = { 'є': 'ye', 'ї': 'yi', 'й': 'y', 'ю': 'yu', 'я': 'ya' };
+const REGULAR = {
+    'а': 'a', 'б': 'b', 'в': 'v', 'г': 'h', 'ґ': 'g', 'д': 'd', 'е': 'e', 'є': 'ie', 'ж': 'zh', 'з': 'z',
+    'и': 'y', 'і': 'i', 'ї': 'i', 'й': 'i', 'к': 'k', 'л': 'l', 'м': 'm', 'н': 'n', 'о': 'o', 'п': 'p',
+    'р': 'r', 'с': 's', 'т': 't', 'у': 'u', 'ф': 'f', 'х': 'kh', 'ц': 'ts', 'ч': 'ch', 'ш': 'sh',
+    'щ': 'shch', 'ю': 'iu', 'я': 'ia'
+};
+
+function translitWord(raw) {
+    const word = raw.toLowerCase().replace(/['’ʼ`‘]/g, '').replace(/ь/g, '');
+    let res = '';
+    for (let i = 0; i < word.length; i++) {
+        const ch = word[i];
+        if (ch === 'з' && word[i + 1] === 'г') { res += 'zgh'; i++; }
+        else if (i === 0 && FIRST_POS[ch]) res += FIRST_POS[ch];
+        else if (REGULAR[ch]) res += REGULAR[ch];
+        else if (/[a-z0-9]/.test(ch)) res += ch;
+    }
+    return res;
+}
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+
+// "Сташук Іван Іванович" -> "Stashuk Ivan Ivanovych"
+function translitName(full) {
+    return full.trim().split(/\s+/).filter(Boolean)
+        .map(w => w.split('-').map(p => cap(translitWord(p))).join('-')).join(' ');
+}
+// "Ковальчук-Мельник" -> "kovalchuk_melnyk"
+function translitFileSurname(s) {
+    return s.split(/[\s\-–—_,./\\]+/).filter(Boolean).map(translitWord).filter(Boolean).join('_');
+}
+
+/* ---------- Допоміжні ---------- */
+const clean = s => (s || '').replace(/\s+/g, ' ').trim();
+const initial = n => { const c = clean(n).charAt(0); return c ? c.toUpperCase() + '.' : ''; };
+const pad = n => String(n).padStart(2, '0');
+const fmtDate = d => pad(d.getUTCDate()) + '.' + pad(d.getUTCMonth() + 1) + '.' + d.getUTCFullYear();
+function parseISO(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null;
+}
+function splitWords(text) {
+    return (text || '').split(/[\n,;]+/).map(clean).filter(Boolean)
+        .map(w => (w !== w.toUpperCase() ? w.charAt(0).toLowerCase() + w.slice(1) : w));
+}
+const splitLines = text => (text || '').split(/\r?\n/).map(clean).filter(Boolean);
+
+/* Список літератури: склеює рядки, що перенесені з PDF, за послідовною нумерацією 1, 2, 3... */
+function joinRefLines(prev, next) {
+    if (/\/$/.test(prev)) return prev + next;                                   // розірване посилання
+    if (/[A-Za-zА-Яа-яІіЇїЄєҐґ]-$/.test(prev) && /^[a-zа-яіїєґ]/.test(next)) return prev + next; // перенос слова
+    return prev + ' ' + next;
+}
+function parseRefs(text) {
+    const lines = (text || '').split(/\r?\n/).map(clean).filter(Boolean);
+    const first = lines.length ? /^(\d+)\s*[.)]\s*/.exec(lines[0]) : null;
+    if (!first) return lines;                                                    // без нумерації: одне джерело на рядок
+    let expected = +first[1];
+    const items = [];
+    lines.forEach(line => {
+        const m = /^(\d+)\s*[.)]\s*(.*)$/.exec(line);
+        if (m && +m[1] === expected) { items.push(m[2]); expected++; }
+        else if (items.length) items[items.length - 1] = joinRefLines(items[items.length - 1], line);
+        else items.push(line);
+    });
+    return items.filter(Boolean);
+}
+
+/* ---------- Обчислення всіх даних ---------- */
+function missing(checks) { return checks.filter(c => !c[0]).map(c => c[1]); }
+
+function compute(v) {
+    const authors = [{ last: clean(v.a1Last), first: clean(v.a1First), pat: clean(v.a1Pat), n: '' }];
+    if (v.co) authors.push({ last: clean(v.a2Last), first: clean(v.a2First), pat: clean(v.a2Pat), n: ' співавтора' });
+
+    const defDate = parseISO(v.defense);
+    const year = defDate ? defDate.getUTCFullYear() : '';
+    const subDate = defDate ? new Date(defDate.getTime() - 14 * 86400000) : null;
+
+    const sup = { last: clean(v.sLast), first: clean(v.sFirst), pat: clean(v.sPat) };
+    const title = clean(v.title);
+    const pages = clean(v.pages);
+
+    const authorChecks = [];
+    authors.forEach(a => {
+        authorChecks.push([a.last, 'Прізвище' + a.n], [a.first, "Ім'я" + a.n], [a.pat, 'По батькові' + a.n]);
+    });
+
+    const fileMissing = missing([
+        ...authors.map(a => [a.last, 'Прізвище' + a.n]),
+        [defDate, 'Дата захисту']
+    ]);
+    const bibMissing = missing([
+        ...authorChecks, [title, 'Назва'], [pages, 'Кількість сторінок'],
+        [sup.last, 'Прізвище керівника'], [sup.first, "Ім'я керівника"], [sup.pat, 'По батькові керівника'],
+        [defDate, 'Дата захисту']
+    ]);
+    const kwUk = splitWords(v.kwUk), kwEn = splitWords(v.kwEn);
+    const annUk = splitLines(v.annUk), annEn = splitLines(v.annEn);
+    const toc = (v.toc || '').split(/\r?\n/).map(l => l.replace(/\s+$/, '')).filter(l => l.trim());
+    const refs = parseRefs(v.refs);
+    const docMissing = missing([
+        ...authorChecks, [title, 'Назва'], [clean(v.titleEn), 'Альтернативна назва'], [pages, 'Кількість сторінок'],
+        [clean(v.udk), 'УДК'],
+        [sup.last, 'Прізвище керівника'], [sup.first, "Ім'я керівника"], [sup.pat, 'По батькові керівника'],
+        [clean(v.reviewer), 'Рецензент'], [defDate, 'Дата захисту'],
+        [kwUk.length, 'Ключові слова українською'], [kwEn.length, 'Ключові слова англійською'],
+        [annUk.length, 'Анотація українською'], [annEn.length, 'Анотація англійською'],
+        [toc.length, 'Зміст'], [refs.length, 'Список літератури']
+    ]);
+
+    const authorsUa = authors.map(a => `${a.last} ${a.first} ${a.pat}`);
+    const authorsLat = authorsUa.map(translitName);
+    const degreeGen = GENITIVE[v.degree] || GENITIVE.magister;
+
+    const fileName = defDate && authors.every(a => a.last)
+        ? authors.map(a => translitFileSurname(a.last)).join('_') + `_${v.degree}_${year}.pdf` : '';
+
+    let bib = '';
+    if (!bibMissing.length) {
+        const bibAuthors = authors.map(a => `${a.last} ${initial(a.first)} ${initial(a.pat)}`).join(', ');
+        const bibTitle = title.replace(/[.\s]+$/, '');
+        bib = `${bibAuthors} ${bibTitle} : робота на здобуття кваліфікаційного ступеня ${degreeGen} : спец. ${v.specialty} / наук. кер. ${initial(sup.first)} ${initial(sup.pat)} ${sup.last}. ${CITY} : ${UNIVERSITY}, ${year}. ${pages} с.`;
+    }
+
+    return {
+        fileName, bib, fileMissing, bibMissing, docMissing,
+        subDateStr: subDate ? fmtDate(subDate) : '', defDateStr: defDate ? fmtDate(defDate) : '',
+        fields: docMissing.length ? [] : buildFields({
+            title, titleEn: clean(v.titleEn), authorsUa, authorsLat, sup: `${sup.last} ${sup.first} ${sup.pat}`,
+            reviewer: clean(v.reviewer), defStr: fmtDate(defDate), subStr: fmtDate(subDate),
+            copyright: `© ${authorsUa.join(', ')}, ${year}`, bib, kwUk, kwEn, udk: clean(v.udk),
+            annUk, annEn, toc, refs
+        })
+    };
+}
+
+function buildFields(c) {
+    return [
+        { label: 'Назва', value: c.title },
+        { label: 'Альтернативна назва', value: c.titleEn },
+        { label: 'Автор, співавтори', value: c.authorsUa.join(', '), after: [c.authorsLat.join(', ')] },
+        { label: 'Афіляція автора, співавторів', value: AFFILIATION },
+        { label: 'Науковий керівник', value: c.sup },
+        { label: 'Особи дисертаційного комітету', extra: '(Рецензент)', value: c.reviewer },
+        { label: 'Дата публікації/випуску', extra: '(Захист)', value: c.defStr },
+        { label: 'Дата подання матеріалу', extra: '(2 тижні до захисту)', value: c.subStr },
+        { label: 'Місце видання, проведення', value: PLACE },
+        { label: 'Авторські права', value: c.copyright },
+        { label: 'Бібліографічний опис', block: [c.bib], justify: true },
+        { label: 'Тематика і ключові слова', extra: '(з малої букви…)', keywords: [c.kwUk, c.kwEn] },
+        { label: 'УДК', value: c.udk },
+        { label: 'Анотація', block: c.annUk, justify: true },
+        { label: 'Анотація', block: c.annEn, justify: true },
+        { label: 'Зміст', toc: c.toc },
+        { label: 'Список літератури', refs: c.refs }
+    ];
+}
+
+/* ---------- Звичайний текст ---------- */
+function buildPlain(fields) {
+    const out = [];
+    fields.forEach(f => {
+        let head = `${f.label} *` + (f.extra ? ' ' + f.extra : '');
+        if (f.value) head += ' ' + f.value;
+        out.push(head);
+        (f.after || []).forEach(t => out.push(t));
+        (f.block || []).forEach(t => out.push(t));
+        if (f.keywords) { out.push('Українська/Англійська'); f.keywords.forEach(l => l.forEach(w => out.push(w))); }
+        (f.toc || []).forEach(t => out.push(t.replace(/\t/g, ' ')));
+        (f.refs || []).forEach((t, i) => out.push(`${i + 1}. ${t}`));
+        out.push('');
+    });
+    return out.join('\n').trim() + '\n';
+}
+
+/* ---------- Генерація .docx ---------- */
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const FONT = '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>';
+
+function run(text, o = {}) {
+    return `<w:r><w:rPr>${FONT}${o.b ? '<w:b/><w:bCs/>' : ''}<w:sz w:val="28"/><w:szCs w:val="28"/>${o.u ? '<w:u w:val="single"/>' : ''}</w:rPr><w:t xml:space="preserve">${esc(text)}</w:t></w:r>`;
+}
+function para(runs, o = {}) {
+    let ppr = '';
+    if (o.num) ppr += '<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr>';
+    if (o.tabs) ppr += '<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="10348"/></w:tabs>';
+    ppr += `<w:spacing w:after="0" w:line="${o.line || 240}" w:lineRule="auto"/>`;
+    if (o.ind) ppr += `<w:ind w:left="${o.ind}"/>`;
+    if (o.jc) ppr += `<w:jc w:val="${o.jc}"/>`;
+    return `<w:p><w:pPr>${ppr}</w:pPr>${runs}</w:p>`;
+}
+const emptyPara = () => para('');
+
+function tocPara(line) {
+    const m = /^\s*(.*?\S)[\s.…\t]+(\d{1,4})\s*$/.exec(line);
+    const numMatch = /^\s*(\d+(?:\.\d+)*)\s/.exec(line);
+    const depth = numMatch ? (numMatch[1].match(/\./g) || []).length : 0;
+    const o = { tabs: true, line: 360, ind: depth * 240 };
+    if (!m) return para(run(line.trim()), o);
+    return para(run(m[1]) + '<w:r><w:rPr>' + FONT + '<w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr><w:tab/></w:r>' + run(m[2]), o);
+}
+
+function fieldXml(f) {
+    const parts = [];
+    let head = run(f.label + ' *', { b: true, u: true }) + run(' ' + (f.extra ? f.extra + ' ' : ''), { b: true });
+    if (f.value) head += run(f.value);
+    parts.push(para(head, f.justify ? { jc: 'both' } : {}));
+    (f.after || []).forEach(t => parts.push(para(run(t))));
+    (f.block || []).forEach(t => parts.push(para(run(t), { jc: 'both' })));
+    if (f.keywords) {
+        parts.push(para(run('Українська/Англійська', { b: true }), { jc: 'center' }));
+        f.keywords.forEach(list => list.forEach(w => parts.push(para(run(w), { jc: 'center' }))));
+    }
+    (f.toc || []).forEach(t => parts.push(tocPara(t)));
+    (f.refs || []).forEach(t => parts.push(para(run(t), { num: true, jc: 'both' })));
+    return parts.join('');
+}
+
+function buildDocumentXml(fields) {
+    const body = fields.map(fieldXml).join(emptyPara());
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + body +
+        '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>';
+}
+
+const W_NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+const STATIC_FILES = {
+    '[Content_Types].xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/></Types>',
+    '_rels/.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+    'word/_rels/document.xml.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/></Relationships>',
+    'word/styles.xml': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${W_NS}><w:docDefaults><w:rPrDefault><w:rPr>${FONT}<w:sz w:val="28"/><w:szCs w:val="28"/><w:lang w:val="uk-UA" w:eastAsia="en-US" w:bidi="ar-SA"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style></w:styles>`,
+    'word/numbering.xml': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:numbering ${W_NS}><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="singleLevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="%1."/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>`
+};
+
+/* ---------- Мінімальний ZIP (без стиснення, без зовнішніх бібліотек) ---------- */
+const CRC_TABLE = (() => {
+    const t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+        t[n] = c >>> 0;
+    }
+    return t;
+})();
+function crc32(bytes) {
+    let crc = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function makeZip(files) {
+    const enc = new TextEncoder();
+    const locals = [], centrals = [];
+    let offset = 0;
+    const DOS_TIME = 0, DOS_DATE = ((2024 - 1980) << 9) | (1 << 5) | 1;
+    files.forEach(f => {
+        const name = enc.encode(f.name), data = enc.encode(f.text), crc = crc32(data);
+        const lh = new DataView(new ArrayBuffer(30));
+        lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
+        lh.setUint16(8, 0, true); lh.setUint16(10, DOS_TIME, true); lh.setUint16(12, DOS_DATE, true);
+        lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true);
+        lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+        locals.push(new Uint8Array(lh.buffer), name, data);
+
+        const ch = new DataView(new ArrayBuffer(46));
+        ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true);
+        ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true); ch.setUint16(12, DOS_TIME, true);
+        ch.setUint16(14, DOS_DATE, true); ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true);
+        ch.setUint32(24, data.length, true); ch.setUint16(28, name.length, true);
+        ch.setUint32(42, offset, true);
+        centrals.push(new Uint8Array(ch.buffer), name);
+        offset += 30 + name.length + data.length;
+    });
+    const cdSize = centrals.reduce((s, a) => s + a.length, 0);
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+    end.setUint32(12, cdSize, true); end.setUint32(16, offset, true);
+    const all = [...locals, ...centrals, new Uint8Array(end.buffer)];
+    const total = all.reduce((s, a) => s + a.length, 0);
+    const out = new Uint8Array(total);
+    let p = 0;
+    all.forEach(a => { out.set(a, p); p += a.length; });
+    return out;
+}
+
+function buildDocx(fields) {
+    const files = Object.keys(STATIC_FILES).map(name => ({ name, text: STATIC_FILES[name] }));
+    files.push({ name: 'word/document.xml', text: buildDocumentXml(fields) });
+    return makeZip(files);
+}
+
+// ===== UI =====
+const IDS = ['a1Last', 'a1First', 'a1Pat', 'a2Last', 'a2First', 'a2Pat', 'title', 'titleEn', 'degree', 'specialty',
+    'pages', 'udk', 'sLast', 'sFirst', 'sPat', 'reviewer', 'defense', 'kwUk', 'kwEn', 'annUk', 'annEn', 'toc', 'refs'];
+const $ = id => document.getElementById(id);
+const els = {};
+IDS.forEach(id => els[id] = $(id));
+
+const fileResult = $('fileResult'), bibResult = $('bibResult'), docStatus = $('docStatus');
+const copyFileBtn = $('copyFile'), copyBibBtn = $('copyBib'), docxBtn = $('downloadDocx'), copyAllBtn = $('copyAll');
+let current = null;
+
+function values() {
+    const v = { co: $('coauthor').checked };
+    IDS.forEach(id => v[id] = els[id].value);
+    return v;
+}
+
+function placeholder(box, missingList) {
+    box.innerHTML = '';
+    const s = document.createElement('span');
+    s.className = 'placeholder-text';
+    s.textContent = 'Заповніть: ' + missingList.join(', ');
+    box.appendChild(s);
+}
+
+function update() {
+    $('author2').classList.toggle('hidden', !$('coauthor').checked);
+    const c = compute(values());
+    current = c;
+    $('submission').value = c.subDateStr;
+
+    if (c.fileMissing.length) { placeholder(fileResult, c.fileMissing); copyFileBtn.disabled = true; }
+    else { fileResult.textContent = c.fileName; copyFileBtn.disabled = false; }
+
+    if (c.bibMissing.length) { placeholder(bibResult, c.bibMissing); copyBibBtn.disabled = true; }
+    else { bibResult.textContent = c.bib; copyBibBtn.disabled = false; }
+
+    const ready = c.docMissing.length === 0;
+    docxBtn.disabled = copyAllBtn.disabled = !ready;
+    if (ready) {
+        docStatus.textContent = 'Усі поля заповнено. Можна завантажити документ або скопіювати текст.';
+        docStatus.className = 'status ok';
+        $('preview').textContent = buildPlain(c.fields);
+        $('previewBox').classList.remove('hidden');
+    } else {
+        docStatus.textContent = 'Ще не заповнено: ' + c.docMissing.join(', ');
+        docStatus.className = 'status';
+        $('previewBox').classList.add('hidden');
+    }
+}
+
+function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+}
+
+function copyWithFeedback(btn, text) {
+    const label = btn.querySelector('span');
+    const original = label.textContent;
+    const done = () => {
+        btn.classList.add('copied');
+        label.textContent = '✓ Скопійовано в буфер!';
+        setTimeout(() => { btn.classList.remove('copied'); label.textContent = original; }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+}
+
+copyFileBtn.addEventListener('click', () => { if (!copyFileBtn.disabled) copyWithFeedback(copyFileBtn, current.fileName); });
+copyBibBtn.addEventListener('click', () => { if (!copyBibBtn.disabled) copyWithFeedback(copyBibBtn, current.bib); });
+copyAllBtn.addEventListener('click', () => { if (!copyAllBtn.disabled) copyWithFeedback(copyAllBtn, buildPlain(current.fields)); });
+
+docxBtn.addEventListener('click', () => {
+    if (docxBtn.disabled) return;
+    const bytes = buildDocx(current.fields);
+    const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'biblio_' + current.fileName.replace(/\.pdf$/, '') + '.docx';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+IDS.forEach(id => { els[id].addEventListener('input', update); els[id].addEventListener('change', update); });
+$('coauthor').addEventListener('change', update);
+update();
+
+</script>
+
+</body>
+</html>
