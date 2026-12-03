@@ -207,6 +207,7 @@
         .check-row input { width: 18px; height: 18px; }
         .check-row label { margin: 0; font-weight: 500; cursor: pointer; }
         .hidden { display: none; }
+        .note { font-size: 0.85rem; color: var(--muted); text-align: center; margin: -14px 0 8px; line-height: 1.4; }
         .result-box + .result-box { margin-top: 16px; }
         .btn-secondary { background-color: #fff; color: var(--primary); border: 1px solid var(--primary); }
         .btn-secondary:hover { background-color: #eff6ff; }
@@ -225,6 +226,7 @@
 <div class="container">
     <h1>Реєстраційна форма кваліфікаційної роботи</h1>
     <p class="subtitle">Заповніть усі поля — внизу з'являться назва PDF-файлу, бібліографічний опис і готовий документ Word</p>
+    <p class="note"><em>Найкраще копіювати текст із docx-файлу кваліфікаційної роботи, а не з PDF: так у ньому не буде зайвих розривів рядків.</em></p>
 
     <!-- ===== АВТОР ===== -->
     <div class="section-title">Автор</div>
@@ -285,12 +287,33 @@
             <label for="specialty">Спеціальність</label>
             <select id="specialty">
                 <option value="122 - комп’ютерні науки">122 - комп’ютерні науки</option>
-                <option value="124 - системний аналіз">124 - системний аналіз</option>
                 <option value="126 - інформаційні системи та технології">126 - інформаційні системи та технології</option>
+                <option value="F3 - комп’ютерні науки">F3 - комп’ютерні науки</option>
+                <option value="F6 - інформаційні системи та технології">F6 - інформаційні системи та технології</option>
             </select>
         </div>
     </div>
-    <div class="row">
+    <div class="row3">
+        <div class="form-group">
+            <label for="group">Група</label>
+            <select id="group">
+                <option value="">Оберіть групу</option>
+                <option value="СНм-61">СНм-61</option>
+                <option value="СНмз-61">СНмз-61</option>
+                <option value="СНмд-61">СНмд-61</option>
+                <option value="СНнм-61">СНнм-61</option>
+                <option value="ІСТм-61">ІСТм-61</option>
+                <option value="СТм-61">СТм-61</option>
+                <option value="СТмд-61">СТмд-61</option>
+                <option value="СН-41">СН-41</option>
+                <option value="СН-42">СН-42</option>
+                <option value="СНс-41">СНс-41</option>
+                <option value="СНз-41">СНз-41</option>
+                <option value="СНзс-41">СНзс-41</option>
+                <option value="СТ-41">СТ-41</option>
+            </select>
+            <div class="hint">Потрібна для назви документа Word</div>
+        </div>
         <div class="form-group">
             <label for="pages">Кількість сторінок</label>
             <input type="number" id="pages" min="1" step="1" placeholder="Наприклад: 94" autocomplete="off">
@@ -355,11 +378,11 @@
     <div class="section-title">Анотації</div>
     <div class="form-group">
         <label for="annUk">Анотація українською</label>
-        <textarea id="annUk" rows="7" placeholder="Скопіюйте текст анотації зі своєї роботи й вставте сюди. Кожен абзац — з нового рядка."></textarea>
+        <textarea id="annUk" rows="7" placeholder="Скопіюйте текст анотації зі своєї роботи й вставте сюди. Розірвані рядки склеяться автоматично; якщо абзаци злилися, відокремте їх порожнім рядком."></textarea>
     </div>
     <div class="form-group">
         <label for="annEn">Анотація англійською</label>
-        <textarea id="annEn" rows="7" placeholder="Скопіюйте англомовну анотацію зі своєї роботи й вставте сюди. Кожен абзац — з нового рядка."></textarea>
+        <textarea id="annEn" rows="7" placeholder="Скопіюйте англомовну анотацію зі своєї роботи й вставте сюди. Розірвані рядки склеяться автоматично; якщо абзаци злилися, відокремте їх порожнім рядком."></textarea>
     </div>
 
     <!-- ===== ЗМІСТ ТА ЛІТЕРАТУРА ===== -->
@@ -402,7 +425,7 @@
     </div>
 
     <footer>
-        Створено на кафедрі комп'ютерних наук
+        Створено White Wigwam
     </footer>
 </div>
 
@@ -483,6 +506,52 @@ function parseRefs(text) {
     return items.filter(Boolean);
 }
 
+/* Транслітерація групи зі збереженням регістру: СНм-61 -> SNm-61 */
+function translitGroup(g) {
+    return clean(g).split('').map(ch => {
+        const low = ch.toLowerCase(), t = REGULAR[low];
+        if (!t) return ch;
+        return ch !== low ? cap(t) : t;
+    }).join('');
+}
+
+/* Анотації: склеює рядки, розірвані при копіюванні з PDF, і розрізняє абзаци */
+function parseParas(text) {
+    const raw = (text || '').split(/\r?\n/).map(clean);
+    const nonEmpty = raw.filter(Boolean);
+    if (nonEmpty.length <= 1) return nonEmpty;
+    const joinAll = arr => arr.reduce((acc, l) => acc === '' ? l : joinRefLines(acc, l), '');
+
+    // 1) Є порожні рядки між абзацами: вони й розділяють абзаци
+    const hasBlankBetween = raw.slice(raw.findIndex(Boolean), raw.length - [...raw].reverse().findIndex(Boolean)).some(l => !l);
+    if (hasBlankBetween) {
+        const blocks = [];
+        let cur = [];
+        raw.forEach(l => { if (l) cur.push(l); else if (cur.length) { blocks.push(cur); cur = []; } });
+        if (cur.length) blocks.push(cur);
+        return blocks.map(joinAll);
+    }
+
+    // 2) Довгі рядки (текст із Word): кожен рядок — окремий абзац
+    const maxLen = Math.max(...nonEmpty.map(l => l.length));
+    if (maxLen > 140) return nonEmpty;
+
+    // 3) Короткі рядки (текст із PDF): новий абзац там, де речення закінчилось
+    //    на помітно коротшому за інші рядку і наступний рядок починається з великої літери
+    const paras = [];
+    let cur = [nonEmpty[0]];
+    for (let i = 1; i < nonEmpty.length; i++) {
+        const prev = nonEmpty[i - 1], next = nonEmpty[i];
+        const ends = /[.!?…:»”")]$/.test(prev);
+        const short = prev.length < maxLen * 0.8;
+        const upper = /^[A-ZА-ЯІЇЄҐ«“"(\d]/.test(next);
+        if (ends && short && upper) { paras.push(cur); cur = []; }
+        cur.push(next);
+    }
+    paras.push(cur);
+    return paras.map(joinAll);
+}
+
 /* ---------- Обчислення всіх даних ---------- */
 function missing(checks) { return checks.filter(c => !c[0]).map(c => c[1]); }
 
@@ -513,12 +582,12 @@ function compute(v) {
         [defDate, 'Дата захисту']
     ]);
     const kwUk = splitWords(v.kwUk), kwEn = splitWords(v.kwEn);
-    const annUk = splitLines(v.annUk), annEn = splitLines(v.annEn);
+    const annUk = parseParas(v.annUk), annEn = parseParas(v.annEn);
     const toc = (v.toc || '').split(/\r?\n/).map(l => l.replace(/\s+$/, '')).filter(l => l.trim());
     const refs = parseRefs(v.refs);
     const docMissing = missing([
         ...authorChecks, [title, 'Назва'], [clean(v.titleEn), 'Альтернативна назва'], [pages, 'Кількість сторінок'],
-        [clean(v.udk), 'УДК'],
+        [clean(v.udk), 'УДК'], [clean(v.group), 'Група'],
         [sup.last, 'Прізвище керівника'], [sup.first, "Ім'я керівника"], [sup.pat, 'По батькові керівника'],
         [clean(v.reviewer), 'Рецензент'], [defDate, 'Дата захисту'],
         [kwUk.length, 'Ключові слова українською'], [kwEn.length, 'Ключові слова англійською'],
@@ -533,6 +602,11 @@ function compute(v) {
     const fileName = defDate && authors.every(a => a.last)
         ? authors.map(a => translitFileSurname(a.last)).join('_') + `_${v.degree}_${year}.pdf` : '';
 
+    // Назва документа Word: 2026_Avtorska_dovidka_SNs-41_Kibitkin_DS.docx
+    const docxName = year && clean(v.group) && authors.every(a => a.last && a.first && a.pat)
+        ? [year, 'Avtorska_dovidka', translitGroup(v.group), ...authors.map(a =>
+            `${translitName(a.last)}_${translitName(a.first).charAt(0)}${translitName(a.pat).charAt(0)}`)].join('_') + '.docx' : '';
+
     let bib = '';
     if (!bibMissing.length) {
         const bibAuthors = authors.map(a => `${a.last} ${initial(a.first)} ${initial(a.pat)}`).join(', ');
@@ -541,7 +615,7 @@ function compute(v) {
     }
 
     return {
-        fileName, bib, fileMissing, bibMissing, docMissing,
+        fileName, docxName, bib, fileMissing, bibMissing, docMissing,
         subDateStr: subDate ? fmtDate(subDate) : '', defDateStr: defDate ? fmtDate(defDate) : '',
         fields: docMissing.length ? [] : buildFields({
             title, titleEn: clean(v.titleEn), authorsUa, authorsLat, sup: `${sup.last} ${sup.first} ${sup.pat}`,
@@ -707,7 +781,7 @@ function buildDocx(fields) {
 }
 
 // ===== UI =====
-const IDS = ['a1Last', 'a1First', 'a1Pat', 'a2Last', 'a2First', 'a2Pat', 'title', 'titleEn', 'degree', 'specialty',
+const IDS = ['a1Last', 'a1First', 'a1Pat', 'a2Last', 'a2First', 'a2Pat', 'title', 'titleEn', 'degree', 'specialty', 'group',
     'pages', 'udk', 'sLast', 'sFirst', 'sPat', 'reviewer', 'defense', 'kwUk', 'kwEn', 'annUk', 'annEn', 'toc', 'refs'];
 const $ = id => document.getElementById(id);
 const els = {};
@@ -746,7 +820,7 @@ function update() {
     const ready = c.docMissing.length === 0;
     docxBtn.disabled = copyAllBtn.disabled = !ready;
     if (ready) {
-        docStatus.textContent = 'Усі поля заповнено. Можна завантажити документ або скопіювати текст.';
+        docStatus.textContent = 'Усі поля заповнено. Документ буде збережено як ' + c.docxName + ' — його можна завантажити або скопіювати текст.';
         docStatus.className = 'status ok';
         $('preview').textContent = buildPlain(c.fields);
         $('previewBox').classList.remove('hidden');
@@ -791,7 +865,7 @@ docxBtn.addEventListener('click', () => {
     const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'biblio_' + current.fileName.replace(/\.pdf$/, '') + '.docx';
+    a.download = current.docxName;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
