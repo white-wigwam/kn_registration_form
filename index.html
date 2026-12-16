@@ -877,6 +877,68 @@ $('coauthor').addEventListener('change', update);
 update();
 
 </script>
+<script>
+// ===== ВИПРАВЛЕННЯ (вставити перед </body>) =====
+(() => {
+    const baseCompute = compute;
 
+    compute = function (v) {
+        const c = baseCompute(v);
+
+        // 1. Бібліографічний опис за новими вимогами
+        const degree = v.degree === 'bachelor' ? 'бакалавр' : 'магістр';
+        const spec = v.specialty.replace(/^(\S+)\s*-\s*(.)/, (m, code, ch) => code + ' ' + ch.toUpperCase());
+        c.bib = c.bib.replace(/ : робота на здобуття .*? : спец\. .*? \/ наук\. кер\. /,
+            () => ` : кваліфікаційна робота на здобуття освітнього ступеня ${degree} : спец. ${spec} / наук. кер. `);
+
+        // 2. Назва файлу у стилі Parashchuk_mahister_2026.pdf
+        if (c.fileName) {
+            const lasts = v.co ? [v.a1Last, v.a2Last] : [v.a1Last];
+            const names = lasts.map(s => translitFileSurname(s).split('_').map(cap).join('_'));
+            const level = v.degree === 'bachelor' ? 'bakalavr' : 'mahister';
+            c.fileName = `${names.join('_')}_${level}_${v.defense.slice(0, 4)}.pdf`;
+        }
+
+        // Оновлений опис і назва університету в документі Word
+        c.fields.forEach(f => {
+            if (f.label === 'Бібліографічний опис') f.block = [c.bib];
+            if (f.label.startsWith('Афіляція')) f.value = UNIVERSITY;
+        });
+        return c;
+    };
+
+    // 3. Номери джерел: "25.", "25)", "[25]" або просто "25 "
+    parseRefs = function (text) {
+        const lines = (text || '').split(/\r?\n/).map(clean).filter(Boolean);
+        const num = /^(?:\[(\d{1,3})\]|(\d{1,3})(?:\s*[.)]|(?=\s+[A-ZА-ЯІЇЄҐ«“"])))\s*(.*)$/;
+        const first = lines.length ? num.exec(lines[0]) : null;
+        if (!first) return lines;
+        let expected = +(first[1] || first[2]);
+        const items = [];
+        lines.forEach(line => {
+            const m = num.exec(line);
+            if (m && +(m[1] || m[2]) === expected) { items.push(m[3]); expected++; }
+            else if (items.length) items[items.length - 1] = joinRefLines(items[items.length - 1], line);
+        });
+        return items.filter(Boolean);
+    };
+
+    // 4. Примітка про роботу без інтернету та збереження даних
+    const note = document.createElement('p');
+    note.className = 'note';
+    note.style.margin = '0 0 8px';
+    note.textContent = '🔒 Після відкриття сторінки форма працює без інтернету. Введені дані нікуди не надсилаються і не зберігаються.';
+    document.querySelector('.subtitle').after(note);
+    IDS.forEach(id => els[id].setAttribute('autocomplete', 'off'));
+
+    // 5. Попередження, щоб випадково не закрити сторінку із заповненими полями
+    window.addEventListener('beforeunload', e => {
+        const filled = IDS.some(id => id !== 'degree' && id !== 'specialty' && els[id].value.trim());
+        if (filled) { e.preventDefault(); e.returnValue = ''; }
+    });
+
+    update();
+})();
+</script>
 </body>
 </html>
